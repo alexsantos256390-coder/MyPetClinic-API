@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Shared\MyPetClinic.Communication\MyPetClinic.Communication.csproj" />
+    <ProjectReference Include="..\..\MyPetClinic.Domain\MyPetClinic.Domain.csproj" />
+  </ItemGroup>
+
 </Project>
