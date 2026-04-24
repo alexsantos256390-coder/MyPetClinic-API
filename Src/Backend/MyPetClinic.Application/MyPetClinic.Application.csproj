@@ -7,8 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Shared\MyPetClinic.Communication\MyPetClinic.Communication.csproj" />
-    <ProjectReference Include="..\..\MyPetClinic.Domain\MyPetClinic.Domain.csproj" />
+    <ProjectReference Include="..\..\Shared\MyPetClinic.Exceptions\MyPetClinic.Exceptions.csproj" />
+    <ProjectReference Include="..\MyPetClinic.Domain\MyPetClinic.Domain.csproj" />
   </ItemGroup>
 
 </Project>

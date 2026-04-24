@@ -1,15 +1,39 @@
+using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
+using MyPetClinic.Application.UseCases;
+using MyPetClinic.Domain.Repositories;
+using MyPetClinic.Infrastructure.Repositories;
+using MyPetClinic.Infrastructure.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(
+            new JsonStringEnumConverter());
+    });
 
-builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddDbContext<MyPetClinicDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")
+    )
+);
+
+// Repositories
+builder.Services.AddScoped<IPetRepository, PetRepository>();
+builder.Services.AddScoped<IAgendamentoRepository, AgendamentoRepository>();
+
+// UseCases
+builder.Services.AddScoped<CriarPetUseCase>();
+builder.Services.AddScoped<ListarPetsUseCase>();
+builder.Services.AddScoped<DeletarPetUseCase>();
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -18,7 +42,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.UseAuthorization();
+
+// ?? AQUI: Middleware global de erro
+app.UseMiddleware<ExceptionMiddleware>();
+
 
 app.MapControllers();
 
